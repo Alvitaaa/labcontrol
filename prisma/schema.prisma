@@ -7,5 +7,87 @@ generator client {
   output   = "../generated/client"
 }
 
+enum Role {
+  ADMIN
+  ENCARGADO
+  DOCENTE
+  ALUMNO
+}
+
+enum EquipmentStatus {
+  DISPONIBLE
+  PRESTADO
+  MANTENIMIENTO
+  BAJA
+}
+
+enum LoanStatus {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+  ENTREGADO
+  DEVUELTO
+  DEVUELTO_DANADO
+}
+
+model User {
+  id        String   @id @default(uuid())
+  nombre    String
+  email     String   @unique
+  password  String
+  rol       Role     @default(ALUMNO)
+  activo    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  loans     Loan[]
+  history   History[]
+}
+
+model Equipment {
+  id           String          @id @default(uuid())
+  nombre       String
+  categoria    String
+  descripcion  String?
+  estado       EquipmentStatus @default(DISPONIBLE)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  loans        Loan[]
+  history      History[]
+}
+
+model Loan {
+  id                String     @id @default(uuid())
+  userId            String
+  equipmentId       String
+  estado            LoanStatus @default(PENDIENTE)
+  fechaSolicitud    DateTime   @default(now())
+  fechaAprobacion   DateTime?
+  fechaEntrega      DateTime?
+  fechaDevolucion   DateTime?
+  descripcionDaño   String?
+  observaciones     String?
+
+  user              User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  equipment         Equipment  @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  history           History[]
+}
+
+model History {
+  id          String   @id @default(uuid())
+  equipmentId String
+  userId      String
+  loanId      String?
+  accion      String
+  detalle     String?
+  createdAt   DateTime @default(now())
+
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  loan        Loan?     @relation(fields: [loanId], references: [id], onDelete: SetNull)
+}
+
+
 
 
