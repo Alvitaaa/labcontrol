@@ -99,7 +99,7 @@ graph TD
 5. **¿Necesitaríamos un API Gateway?**
    Sí, para enrutar peticiones, centralizar autenticación y evitar problemas de CORS.
 6. **¿Vale la pena la complejidad para este proyecto?**
-   No. Con un alcance de un día, multiplica innecesariamente la complejidad técnica y operativa.
+   No. Multiplica innecesariamente la complejidad técnica y operativa.
 
 ---
 
