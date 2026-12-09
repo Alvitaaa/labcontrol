@@ -1,0 +1,11 @@
+# Reglas del proyecto LabControl
+- Responde siempre en español.
+- No generes código hasta que el equipo apruebe explícitamente el análisis, la arquitectura, el stack y el plan.
+- Trabaja una sola tarea a la vez. No avances a la siguiente tarea sin autorización.
+- Antes de modificar archivos, explica qué vas a cambiar y por qué.
+- Guarda los documentos del proyecto en la carpeta docs/ y los informes de ejecución en docs/informes/.
+- Nunca escribas contraseñas, claves ni secretos en el código ni en archivos que se suban a Git. Usa variables de entorno en .env y documenta los nombres en .env.example.
+- No modifiques ni muestres el contenido del archivo .env.
+- No ejecutes git push, ni comandos que borren archivos o bases de datos, sin autorización.
+- Si algo es ambiguo, pregunta en lugar de suponer.
+- Si no estás seguro de cómo funciona una versión de una librería, dilo y consulta la documentación oficial.
